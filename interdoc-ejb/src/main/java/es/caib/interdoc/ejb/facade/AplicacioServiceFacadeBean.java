@@ -83,7 +83,6 @@ public class AplicacioServiceFacadeBean implements AplicacioServiceFacade {
     }
     
     @Override
-    // @RolesAllowed({Constants.ITD_USER, Constants.ITD_ADMIN})
     @PermitAll
     public Optional<AplicacioDTO> findByUserName(String username) {
     	Optional<Aplicacio> aplicacio = repository.findByUserName(username);
@@ -95,7 +94,7 @@ public class AplicacioServiceFacadeBean implements AplicacioServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<AplicacioDTO> getAll() {
         List<AplicacioDTO> items = new ArrayList<AplicacioDTO>();
         List<Aplicacio> llista = repository.getAll();
@@ -106,7 +105,7 @@ public class AplicacioServiceFacadeBean implements AplicacioServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<AplicacioDTO> findFiltered(int firstResult, int maxResult, Map<AplicacioAtribut, Object> filter,
                                              List<Ordre<AplicacioAtribut>> ordenacio) {
 

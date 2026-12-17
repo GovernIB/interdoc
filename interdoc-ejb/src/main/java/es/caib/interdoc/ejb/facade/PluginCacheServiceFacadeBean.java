@@ -4,7 +4,7 @@ import java.io.StringReader;
 import java.util.HashMap;
 import java.util.Properties;
 
-import javax.annotation.security.PermitAll;
+import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
 import javax.ejb.TransactionAttribute;
@@ -26,7 +26,7 @@ import es.caib.interdoc.service.facade.PluginCacheServiceFacade;
 public abstract class PluginCacheServiceFacadeBean<P> extends PluginServiceFacadeBean implements PluginCacheServiceFacade<P>{
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public P getPlugin(Long idEntitat/*, Long tipusPlugin*/) throws Exception {
 
         try {

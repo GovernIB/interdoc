@@ -9,7 +9,7 @@ import java.security.Principal;
 import java.time.LocalDate;
 import java.util.Optional;
 import javax.activation.DataHandler;
-import javax.annotation.security.PermitAll;
+import javax.annotation.security.RolesAllowed;
 import javax.ejb.EJB;
 import javax.ejb.Stateless;
 import javax.jws.WebMethod;
@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import es.caib.interdoc.commons.utils.Configuracio;
+import es.caib.interdoc.commons.utils.Constants;
 import es.caib.interdoc.commons.utils.Utils;
 import es.caib.interdoc.ejb.PluginArxiuLogicaService;
 import es.caib.interdoc.ejb.utils.XmlGenerator;
@@ -53,7 +54,7 @@ import es.caib.interdoc.api.interna.ws.resposta.mtom.DocumentoMtomResponse;
  */
 
 @Stateless(name = CSVQueryDocumentServiceImpl.NAME + "Ejb")
-@PermitAll
+@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 @SOAPBinding(style = SOAPBinding.Style.DOCUMENT, parameterStyle = SOAPBinding.ParameterStyle.BARE, use = SOAPBinding.Use.LITERAL)
 @org.apache.cxf.interceptor.InInterceptors(interceptors = {
         "es.caib.interdoc.api.interna.ws.utilitats.WSSecurityInterceptor" })
@@ -88,7 +89,7 @@ public class CSVQueryDocumentServiceImpl implements CSVQueryDocumentService {
     private PluginArxiuLogicaService pluginArxiuService;
 
     @WebMethod
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     @Override
     public CSVQueryDocumentResponse csvQueryDocument(
             @WebParam(name = "csvQueryDocumentSecurityWSS") CSVQueryDocumentSecurityWSS csvQueryDocumentSecurityWSS)
@@ -98,7 +99,7 @@ public class CSVQueryDocumentServiceImpl implements CSVQueryDocumentService {
     }
 
     @WebMethod
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     @Override
     public CSVQueryDocumentMtomSecurityResponse csvQueryDocumentSecurity(
             @WebParam(name = "csvQueryDocumentSecurityWSS") CSVQueryDocumentSecurityWSS csvQueryDocumentSecurityWSS)

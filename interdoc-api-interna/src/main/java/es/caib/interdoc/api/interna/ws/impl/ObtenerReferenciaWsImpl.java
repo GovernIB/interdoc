@@ -15,7 +15,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.EJB;
 import javax.ejb.Stateless;
@@ -142,7 +141,7 @@ public class ObtenerReferenciaWsImpl implements ObtenerReferenciaWs {
 
     @WebMethod
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public String getVersionWs() {
 
         if (Configuracio.isDesenvolupament())
@@ -161,7 +160,7 @@ public class ObtenerReferenciaWsImpl implements ObtenerReferenciaWs {
      */
 
     @WebMethod
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     @Override
     public String creaReferencia(
             @WebParam(name = "obtenerReferenciaRequest") ObtenerReferenciaRequestInfo obtenerReferenciaRequestInfo)
@@ -659,7 +658,7 @@ public class ObtenerReferenciaWsImpl implements ObtenerReferenciaWs {
 
     @WebMethod
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public String echo(@WebParam(name = "echo") String echo) {
         log.info("ObtenerReferenciaWsImpl :: echo = " + echo);
         return "ECHO: " + echo;

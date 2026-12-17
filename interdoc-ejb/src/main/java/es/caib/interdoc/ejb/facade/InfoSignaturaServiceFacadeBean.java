@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.InfoSignaturaDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -48,7 +47,7 @@ public class InfoSignaturaServiceFacadeBean implements InfoSignaturaServiceFacad
     private InfoSignaturaConverter converter;
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Long create(InfoSignaturaDTO dto) {
     	InfoSignatura infoSignatura = converter.toEntity(dto);
         repository.create(infoSignatura);
@@ -70,7 +69,7 @@ public class InfoSignaturaServiceFacadeBean implements InfoSignaturaServiceFacad
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Optional<InfoSignaturaDTO> findById(Long id) {
     	InfoSignatura infoSignatura = repository.findById(id);
     	InfoSignaturaDTO infoSignaturaDTO = converter.toDTO(infoSignatura);
@@ -78,7 +77,7 @@ public class InfoSignaturaServiceFacadeBean implements InfoSignaturaServiceFacad
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<InfoSignaturaDTO> getAll() {
         List<InfoSignaturaDTO> items = new ArrayList<InfoSignaturaDTO>();
         List<InfoSignatura> llista = repository.getAll();
@@ -89,7 +88,7 @@ public class InfoSignaturaServiceFacadeBean implements InfoSignaturaServiceFacad
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<InfoSignaturaDTO> findFiltered(int firstResult, int maxResult, Map<InfoSignaturaAtribut, Object> filter,
                                              List<Ordre<InfoSignaturaAtribut>> ordenacio) {
 

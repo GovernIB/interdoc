@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.LogDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -69,7 +68,7 @@ public class LogServiceFacadeBean implements LogServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<LogDTO> findFiltered(int firstResult, int maxResult, Map<LogAtribut, Object> filter,
                                              List<Ordre<LogAtribut>> ordenacio) {
 

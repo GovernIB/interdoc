@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.ReferenciaXMLDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -47,7 +46,7 @@ public class ReferenciaXMLServiceFacadeBean implements ReferenciaXMLServiceFacad
 	private ReferenciaXMLConverter converter;
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Long create(ReferenciaXMLDTO dto) {
 		ReferenciaXML referencia = converter.toEntity(dto);
 		repository.create(referencia);
@@ -77,7 +76,7 @@ public class ReferenciaXMLServiceFacadeBean implements ReferenciaXMLServiceFacad
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Pagina<ReferenciaXMLDTO> findFiltered(int firstResult, int maxResult,
 			Map<ReferenciaXMLAtribut, Object> filter, List<Ordre<ReferenciaXMLAtribut>> ordenacio) {
 
@@ -88,7 +87,7 @@ public class ReferenciaXMLServiceFacadeBean implements ReferenciaXMLServiceFacad
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<ReferenciaXMLDTO> findByReferenciaId(Long referenciaId) {
 		if (referenciaId != null) {
 			return Optional.ofNullable(repository.findByReferenciaId(referenciaId));

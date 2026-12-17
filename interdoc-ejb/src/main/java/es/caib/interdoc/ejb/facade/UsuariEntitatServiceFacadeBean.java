@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.Pagina;
 import es.caib.interdoc.service.model.UsuariEntitatAtribut;
 import es.caib.interdoc.service.model.UsuariEntitatDTO;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -79,13 +78,13 @@ public class UsuariEntitatServiceFacadeBean implements UsuariEntitatServiceFacad
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<UsuariEntitatDTO> findByUsuariId(Long usuariId) {
 		return Optional.ofNullable(repository.findByUsuariId(usuariId));
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public List<UsuariEntitatDTO> getAll() {
 		List<UsuariEntitatDTO> items = new ArrayList<UsuariEntitatDTO>();
 		List<UsuariEntitat> llista = repository.getAll();
@@ -96,7 +95,7 @@ public class UsuariEntitatServiceFacadeBean implements UsuariEntitatServiceFacad
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Pagina<UsuariEntitatDTO> findFiltered(int firstResult, int maxResult, Map<UsuariEntitatAtribut, Object> filter,
 			List<Ordre<UsuariEntitatAtribut>> ordenacio) {
 

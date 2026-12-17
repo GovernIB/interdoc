@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.TrazaDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -76,7 +75,7 @@ public class TrazaServiceFacadeBean implements TrazaServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<TrazaDTO> findFiltered(int firstResult, int maxResult, Map<TrazaAtribut, Object> filter,
                                              List<Ordre<TrazaAtribut>> ordenacio) {
 
@@ -87,7 +86,7 @@ public class TrazaServiceFacadeBean implements TrazaServiceFacade {
     }
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<List<TrazaDTO>> findByReferenciaId(Long referenciaId) {
 		return Optional.ofNullable(repository.findByReferenciaId(referenciaId));
 	}

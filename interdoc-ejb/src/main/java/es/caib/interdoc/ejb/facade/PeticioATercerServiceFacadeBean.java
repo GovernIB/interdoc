@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -74,7 +73,7 @@ public class PeticioATercerServiceFacadeBean implements PeticioATercerServiceFac
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<PeticioATercerDTO> getAll(Integer filterByState) {
         List<PeticioATercerDTO> items = new ArrayList<PeticioATercerDTO>();
         items = repository.getAll(filterByState);
@@ -82,7 +81,7 @@ public class PeticioATercerServiceFacadeBean implements PeticioATercerServiceFac
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<PeticioATercerDTO> findFiltered(int firstResult, int maxResult, Map<PeticioATercerAtribut, Object> filter,
                                                   List<Ordre<PeticioATercerAtribut>> ordenacio) {
         // TODO

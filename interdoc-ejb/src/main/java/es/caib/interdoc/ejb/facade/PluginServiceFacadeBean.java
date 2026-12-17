@@ -14,7 +14,6 @@ import es.caib.interdoc.service.model.PluginDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -129,7 +128,7 @@ public class PluginServiceFacadeBean implements PluginServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<PluginDTO> getAll() {
         List<PluginDTO> items = new ArrayList<PluginDTO>();
         List<Plugin> llista = repository.getAll();
@@ -140,7 +139,7 @@ public class PluginServiceFacadeBean implements PluginServiceFacade {
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<PluginDTO> getByTipus(Long tipus, Long entitatId){
     	List<PluginDTO> llistaPlugins = new ArrayList<PluginDTO>();
     	
@@ -152,7 +151,7 @@ public class PluginServiceFacadeBean implements PluginServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<PluginDTO> getByTipus(Long tipus/*, Long entitatId*/){
     	List<PluginDTO> llistaPlugins = new ArrayList<PluginDTO>();
     	
@@ -165,7 +164,7 @@ public class PluginServiceFacadeBean implements PluginServiceFacade {
     
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<PluginDTO> findFiltered(int firstResult, int maxResult, Map<PluginAtribut, Object> filter,
                                              List<Ordre<PluginAtribut>> ordenacio) {
 
@@ -178,7 +177,7 @@ public class PluginServiceFacadeBean implements PluginServiceFacade {
 	
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Properties getPropertiesPlugin(Long idEntitat, Long tipusPlugin) throws Exception {
 		
 		try {

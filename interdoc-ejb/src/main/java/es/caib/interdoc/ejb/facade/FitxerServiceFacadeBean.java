@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.FitxerDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -48,7 +47,7 @@ public class FitxerServiceFacadeBean implements FitxerServiceFacade {
     private FitxerConverter converter;
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Long create(FitxerDTO dto) {
     	Fitxer entitat = converter.toEntity(dto);
         repository.create(entitat);
@@ -78,7 +77,7 @@ public class FitxerServiceFacadeBean implements FitxerServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<FitxerDTO> getAll() {
         List<FitxerDTO> items = new ArrayList<FitxerDTO>();
         List<Fitxer> llista = repository.getAll();
@@ -89,7 +88,7 @@ public class FitxerServiceFacadeBean implements FitxerServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<FitxerDTO> findFiltered(int firstResult, int maxResult, Map<FitxerAtribut, Object> filter,
                                              List<Ordre<FitxerAtribut>> ordenacio) {
 

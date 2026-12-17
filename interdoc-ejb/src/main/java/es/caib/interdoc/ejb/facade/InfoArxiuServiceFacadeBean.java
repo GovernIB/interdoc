@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.InfoArxiuDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -49,7 +48,7 @@ public class InfoArxiuServiceFacadeBean implements InfoArxiuServiceFacade {
     private InfoArxiuConverter converter;
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Long create(InfoArxiuDTO dto) {
     	InfoArxiu infoArxiu = converter.toEntity(dto);
         repository.create(infoArxiu);
@@ -71,7 +70,7 @@ public class InfoArxiuServiceFacadeBean implements InfoArxiuServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Optional<InfoArxiuDTO> findById(Long id) {
     	InfoArxiu infoArxiu = repository.findById(id);
     	InfoArxiuDTO infoArxiuDTO = converter.toDTO(infoArxiu);
@@ -79,7 +78,7 @@ public class InfoArxiuServiceFacadeBean implements InfoArxiuServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<InfoArxiuDTO> getAll() {
         List<InfoArxiuDTO> items = new ArrayList<InfoArxiuDTO>();
         List<InfoArxiu> llista = repository.getAll();
@@ -90,37 +89,37 @@ public class InfoArxiuServiceFacadeBean implements InfoArxiuServiceFacade {
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<InfoArxiuDTO> getExpedientsOberts() {
          return repository.getExpedientsOberts(InfoArxiuDTO.EXPEDIENT_OBERT);
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public HashMap<Long, List<String>> getExpedientsObertsPerEntitat(String estat, Long entitatId) {
     	return repository.getExpedientsObertsPerEntitat(estat, entitatId);
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public List<String> getExpedientsObertsPerEntitat(Long entitatId) {
     	return repository.getExpedientsObertsPerEntitat(entitatId);
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Boolean tancarExpedient(String expedientId, Long entitatId) {
 		return repository.tancarExpedient(expedientId, entitatId);
 	}
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public int aumentarReintents(String expedientId, Long entitatId, Long valor) {
     	return repository.aumentarReintents(expedientId, entitatId, valor);
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<InfoArxiuDTO> findFiltered(int firstResult, int maxResult, Map<InfoArxiuAtribut, Object> filter,
                                              List<Ordre<InfoArxiuAtribut>> ordenacio) {
 

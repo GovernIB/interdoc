@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.Pagina;
 import es.caib.interdoc.service.model.UsuariAtribut;
 import es.caib.interdoc.service.model.UsuariDTO;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -82,7 +81,7 @@ public class UsuariServiceFacadeBean implements UsuariServiceFacade {
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<UsuariDTO> findByUsername(String username) {
 	    UsuariDTO usuari = repository.findByUsername(username);
 	    return Optional.ofNullable(usuari);
@@ -90,7 +89,7 @@ public class UsuariServiceFacadeBean implements UsuariServiceFacade {
 	
 	
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public void setDarreraEntitat(Long usuariId, Long entitatId) {
 	    Usuari usuari = repository.getReference(usuariId);
         if (usuari != null) {
@@ -101,7 +100,7 @@ public class UsuariServiceFacadeBean implements UsuariServiceFacade {
 	
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public List<UsuariDTO> getAll() {
 		List<UsuariDTO> items = new ArrayList<UsuariDTO>();
 		List<Usuari> llista = repository.getAll();
@@ -112,7 +111,7 @@ public class UsuariServiceFacadeBean implements UsuariServiceFacade {
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Pagina<UsuariDTO> findFiltered(int firstResult, int maxResult, Map<UsuariAtribut, Object> filter,
 			List<Ordre<UsuariAtribut>> ordenacio) {
 

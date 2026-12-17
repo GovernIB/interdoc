@@ -9,7 +9,7 @@ import java.security.Principal;
 import java.time.LocalDate;
 import java.util.Optional;
 import javax.activation.DataHandler;
-import javax.annotation.security.PermitAll;
+import javax.annotation.security.RolesAllowed;
 import javax.ejb.EJB;
 import javax.ejb.Stateless;
 import javax.jws.WebMethod;
@@ -25,6 +25,7 @@ import org.jboss.ws.api.annotation.WebContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import es.caib.interdoc.commons.utils.Constants;
 import es.caib.interdoc.commons.utils.Configuracio;
 import es.caib.interdoc.commons.utils.Utils;
 import es.caib.interdoc.ejb.PluginArxiuLogicaService;
@@ -50,7 +51,7 @@ import es.caib.interdoc.api.interna.ws.resposta.mtom.DocumentoMtomResponse;
  */
 
 @Stateless(name = CSVQueryDocumentServiceImpl2.NAME2 + "Ejb")
-@PermitAll
+@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 @SOAPBinding(
         style = SOAPBinding.Style.DOCUMENT,
         parameterStyle = SOAPBinding.ParameterStyle.BARE,

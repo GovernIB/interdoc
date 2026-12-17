@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.MetadadaDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -76,7 +75,7 @@ public class MetadadaServiceFacadeBean implements MetadadaServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<MetadadaDTO> findFiltered(int firstResult, int maxResult, Map<MetadadaAtribut, Object> filter,
                                              List<Ordre<MetadadaAtribut>> ordenacio) {
 
@@ -87,7 +86,7 @@ public class MetadadaServiceFacadeBean implements MetadadaServiceFacade {
     }
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<List<MetadadaDTO>> findByReferenciaId(Long referenciaId) {
 		return Optional.ofNullable(repository.findByReferenciaId(referenciaId));
 	}

@@ -2,7 +2,7 @@ package es.caib.interdoc.ejb.facade;
 
 import es.caib.interdoc.commons.utils.Constants;
 
-import javax.annotation.security.PermitAll;
+import javax.annotation.security.RolesAllowed;
 import javax.annotation.security.RunAs;
 import javax.ejb.Stateless;
 
@@ -11,7 +11,7 @@ import javax.ejb.Stateless;
  */
 @Stateless
 @RunAs(Constants.ITD_USER)
-@PermitAll
+@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 public class UserManager {
 
     public void exec(Runnable runnable) {

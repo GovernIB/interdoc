@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.EntitatDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -79,19 +78,19 @@ public class EntitatServiceFacadeBean implements EntitatServiceFacade {
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<EntitatDTO> findByCodiDir3(String codi) {
 		return Optional.ofNullable(repository.findByCodiDir3(codi));
 	}
 	
 	@Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Optional<EntitatDTO> findByNom(String nom) {
         return Optional.ofNullable(repository.findByNom(nom));
     }
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public List<EntitatDTO> getAll() {
 		List<EntitatDTO> items = new ArrayList<EntitatDTO>();
 		List<Entitat> llista = repository.getAll();
@@ -102,7 +101,7 @@ public class EntitatServiceFacadeBean implements EntitatServiceFacade {
 	}
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Pagina<EntitatDTO> findFiltered(int firstResult, int maxResult, Map<EntitatAtribut, Object> filter,
 			List<Ordre<EntitatAtribut>> ordenacio) {
 

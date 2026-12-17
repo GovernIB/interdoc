@@ -12,7 +12,8 @@ import es.caib.interdoc.service.model.ReferenciaDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
+import javax.annotation.security.RolesAllowed;
+import es.caib.interdoc.commons.utils.Constants;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
 import javax.ejb.TransactionAttribute;
@@ -48,7 +49,7 @@ public class ReferenciaServiceFacadeBean implements ReferenciaServiceFacade {
     private ReferenciaConverter converter;
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Long create(ReferenciaDTO dto) {
         Referencia referencia = converter.toEntity(dto);
         repository.create(referencia);
@@ -68,7 +69,7 @@ public class ReferenciaServiceFacadeBean implements ReferenciaServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Optional<ReferenciaDTO> findById(Long id) throws RecursNoTrobatException {
         Referencia referencia = repository.findById(id);
         ReferenciaDTO referenciaDTO = converter.toDTO(referencia);
@@ -76,28 +77,28 @@ public class ReferenciaServiceFacadeBean implements ReferenciaServiceFacade {
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Optional<ReferenciaDTO> findByReferencia(String referencia) throws RecursNoTrobatException{
     	List<ReferenciaDTO> referenciaDto = repository.findByReferencia(referencia);
     	return Optional.ofNullable(referenciaDto.get(0));
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Optional<ReferenciaDTO> findByUUID(String uuid) throws RecursNoTrobatException{
     	List<ReferenciaDTO> referenciaDto = repository.findByUUID(uuid);
     	return Optional.ofNullable(referenciaDto.get(0));
     }
     
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Optional<ReferenciaDTO> findByCSV(String csv) throws RecursNoTrobatException{
     	List<ReferenciaDTO> referenciaDto = repository.findByCSV(csv);
     	return Optional.ofNullable(referenciaDto.get(0));
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<ReferenciaDTO> findFiltered(int firstResult, int maxResult, Map<ReferenciaAtribut, Object> filter,
                                              List<Ordre<ReferenciaAtribut>> ordenacio) {
 
@@ -108,7 +109,7 @@ public class ReferenciaServiceFacadeBean implements ReferenciaServiceFacade {
     }
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<List<ReferenciaDTO>> findBetweenDates(LocalDate inici, LocalDate fi) {
 
 		List<Referencia> llistaReferencies = repository.findBetweenDates(inici, fi);
@@ -124,7 +125,7 @@ public class ReferenciaServiceFacadeBean implements ReferenciaServiceFacade {
 	}
 	
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public String findExpedientByNumeroRegistre(String numeroRegistre, Long entitatId) {
 		return repository.findExpedientByNumeroRegistre(numeroRegistre, entitatId);
 	}

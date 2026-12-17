@@ -13,7 +13,6 @@ import es.caib.interdoc.service.model.AccesDTO;
 import es.caib.interdoc.service.model.Ordre;
 import es.caib.interdoc.service.model.Pagina;
 
-import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.ejb.Local;
 import javax.ejb.Stateless;
@@ -69,7 +68,7 @@ public class AccesServiceFacadeBean implements AccesServiceFacade {
     }
 
     @Override
-    @PermitAll
+    @RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
     public Pagina<AccesDTO> findFiltered(int firstResult, int maxResult, Map<AccesAtribut, Object> filter,
                                              List<Ordre<AccesAtribut>> ordenacio) {
 
@@ -80,7 +79,7 @@ public class AccesServiceFacadeBean implements AccesServiceFacade {
     }
 
 	@Override
-	@PermitAll
+	@RolesAllowed({ Constants.ITD_WS, Constants.ITD_USER, Constants.ITD_ADMIN })
 	public Optional<List<AccesDTO>> findByRefenciaId(Long referenciaId) {
 		return Optional.ofNullable(repository.findByRefenciaId(referenciaId)); 
 	}
